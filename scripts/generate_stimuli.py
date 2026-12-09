@@ -447,24 +447,31 @@ def make_visual_oddball():
     out = ROOT / "oddball_visual"
     out.mkdir(exist_ok=True)
     rows = []
+    # `correct` is the two-button variant, which MERIT can score: Right for
+    # the frequent standard (and novels), Left for the rare target. The
+    # press-only answer is in `classic_oddball`, for when MERIT can score it.
     shape("circle", ODD_BLUE).save(out / "standard.png")
     rows.append(row("oddball_visual", "standard.png", "target",
-                    correct=NO_RESPONSE, condition="standard",
-                    p_2stim=0.8, p_3stim=0.8))
+                    correct="right", condition="standard",
+                    p_2stim=0.8, p_3stim=0.8, classic_oddball=NO_RESPONSE))
     shape("square", ODD_BLUE).save(out / "target.png")
     rows.append(row("oddball_visual", "target.png", "target",
-                    correct="press", condition="target",
-                    p_2stim=0.2, p_3stim=0.1))
+                    correct="left", condition="target",
+                    p_2stim=0.2, p_3stim=0.1, classic_oddball="press"))
     novels = [("triangle", (230, 70, 70)), ("star", (230, 210, 70)),
               ("diamond", (70, 190, 90)), ("star4", (200, 110, 230))]
     for i, (k, c) in enumerate(novels, 1):
         fn = f"novel{i}_{k}.png"
         shape(k, c).save(out / fn)
-        rows.append(row("oddball_visual", fn, "target", correct=NO_RESPONSE,
+        rows.append(row("oddball_visual", fn, "target", correct="right",
                         condition="novel", p_2stim=0,
-                        p_3stim=round(0.1 / len(novels), 3)))
+                        p_3stim=round(0.1 / len(novels), 3),
+                        classic_oddball=NO_RESPONSE))
     fixation().save(out / "fixation.png")
     rows.append(row("oddball_visual", "fixation.png", "fixation"))
+    rows.append(row("oddball_visual",
+                    "oddball_visual_two_button_instructions.png",
+                    "instructions"))
     rows.append(row("oddball_visual", "oddball_visual_instructions.png",
                     "instructions"))
     write_manifest(out, rows)
@@ -480,6 +487,21 @@ def make_visual_oddball():
                   (shape("square", ODD_BLUE), "Press!"),
                   (shape("star", (230, 210, 70)), "Don't press")],
     ).save(out / "oddball_visual_instructions.png")
+    instructions(
+        "Left / Right Shape Task",
+        ["In this task, you will see a series of shapes, one at a time, in "
+         "the center of the screen. Most of them will be blue circles.",
+         "Press the Right button with your right hand as quickly as you can "
+         "every time you see a blue circle, or any shape that is not a blue "
+         "square.",
+         "Every so often, a blue square will appear instead. When you see "
+         "the blue square, press the Left button with your left hand "
+         "instead. Try to be fast, but make sure you use the correct hand. "
+         "Keep your eyes on the center of the screen."],
+        examples=[(shape("circle", ODD_BLUE), "Right hand"),
+                  (shape("square", ODD_BLUE), "Left hand"),
+                  (shape("star", (230, 210, 70)), "Right hand")],
+    ).save(out / "oddball_visual_two_button_instructions.png")
     return len(rows)
 
 
@@ -522,15 +544,21 @@ def make_auditory_oddball():
     fixation().save(out / "fixation.png")
     # A sound needs an image to sit on. Each tone is a target that shows the
     # fixation cross and plays the tone.
-    def tone_row(wav, correct, condition, p2, p3):
+    # `correct` is the two-button variant (Right = standard/novel, Left =
+    # target); the press-only answer is in `classic_oddball`.
+    def tone_row(wav, correct, classic, condition, p2, p3):
         return row("oddball_auditory", "fixation.png", "target",
                    correct=correct, condition=condition, audio=wav,
-                   name=Path(wav).stem, p_2stim=p2, p_3stim=p3)
+                   name=Path(wav).stem, p_2stim=p2, p_3stim=p3,
+                   classic_oddball=classic)
     rows = [
-        tone_row("standard_1000hz.wav", NO_RESPONSE, "standard", 0.8, 0.8),
-        tone_row("target_2000hz.wav", "press", "target", 0.2, 0.1),
-        tone_row("novel_noise.wav", NO_RESPONSE, "novel", 0, 0.1),
+        tone_row("standard_1000hz.wav", "right", NO_RESPONSE, "standard",
+                 0.8, 0.8),
+        tone_row("target_2000hz.wav", "left", "press", "target", 0.2, 0.1),
+        tone_row("novel_noise.wav", "right", NO_RESPONSE, "novel", 0, 0.1),
         row("oddball_auditory", "fixation.png", "fixation"),
+        row("oddball_auditory",
+            "oddball_auditory_two_button_instructions.png", "instructions"),
         row("oddball_auditory", "oddball_auditory_instructions.png",
             "instructions"),
     ]
@@ -546,6 +574,19 @@ def make_auditory_oddball():
          "time."],
         examples=[(fixation(), "Look here")],
     ).save(out / "oddball_auditory_instructions.png")
+    instructions(
+        "Left / Right Tone Task",
+        ["In this task, you will hear a series of short beeps. Most of the "
+         "beeps will be low-pitched.",
+         "Press the Right button with your right hand as quickly as you can "
+         "every time you hear the low beep, or any sound that is not the "
+         "high beep.",
+         "Every so often, you will hear a higher-pitched beep. When you hear "
+         "the high beep, press the Left button with your left hand instead. "
+         "Try to be fast, but make sure you use the correct hand. Keep your "
+         "eyes on the cross in the center of the screen the whole time."],
+        examples=[(fixation(), "Look here")],
+    ).save(out / "oddball_auditory_two_button_instructions.png")
     return len(rows)
 
 

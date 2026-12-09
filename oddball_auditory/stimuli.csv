@@ -1,6 +1,7 @@
-name,url,role,correct,condition,audio,text,p_2stim,p_3stim
-standard_1000hz,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,target,none,standard,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/standard_1000hz.wav,,0.8,0.8
-target_2000hz,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,target,press,target,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/target_2000hz.wav,,0.2,0.1
-novel_noise,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,target,none,novel,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/novel_noise.wav,,0,0.1
-fixation,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,fixation,,,,,,
-oddball_auditory_instructions,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/oddball_auditory_instructions.png,instructions,,,,Tap to begin.,,
+name,url,role,correct,condition,audio,text,p_2stim,p_3stim,classic_oddball
+standard_1000hz,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,target,right,standard,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/standard_1000hz.wav,,0.8,0.8,none
+target_2000hz,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,target,left,target,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/target_2000hz.wav,,0.2,0.1,press
+novel_noise,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,target,right,novel,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/novel_noise.wav,,0,0.1,none
+fixation,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/fixation.png,fixation,,,,,,,
+oddball_auditory_two_button_instructions,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/oddball_auditory_two_button_instructions.png,instructions,,,,Tap to begin.,,,
+oddball_auditory_instructions,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/oddball_auditory/oddball_auditory_instructions.png,instructions,,,,Tap to begin.,,,

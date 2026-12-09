@@ -16,8 +16,8 @@ one is a valid MERIT stimulus name.
 | `dpx/` | 6-dot patterns on a 4x4 grid: cues A, B1-B6 (blue); probes X, Y1-Y6 (white). `probe_y*_d{n}` differ from X by *n* moved dots (d1 = hardest AY lure). `trial_types.csv` gives the AX/AY/BX/BY pairings | Right = A then X, Left = any other pair | yes |
 | `pvt/` | green `go_dot`, `blank`, `fixation`, `feedback_too_soon` | press on dot | yes, without the "Too soon!" feedback |
 | `gonogo/` | frequent `M`, rare `X`; two instruction screens: rare-left variant (Right for M, Left for X) and classic go/no-go (withhold on X) | see below | rare-left yes, classic no |
-| `oddball_visual/` | standard (blue circle), target (blue square, equal area), 4 novel shapes for a 3-stimulus version | press on target | no |
-| `oddball_auditory/` | 100 ms tones, 10 ms ramps, 44.1 kHz/16-bit mono: standard 1000 Hz, target 2000 Hz, white-noise novel | press on target | no |
+| `oddball_visual/` | standard (blue circle), target (blue square, equal area), 4 novel shapes for a 3-stimulus version; two instruction screens: two-button and classic | two-button: Right for standard/novel, Left for target; classic: press on target | two-button yes, classic no |
+| `oddball_auditory/` | 100 ms tones, 10 ms ramps, 44.1 kHz/16-bit mono: standard 1000 Hz, target 2000 Hz, white-noise novel; two instruction screens: two-button and classic | two-button: Right for standard/novel, Left for target; classic: press on target | two-button yes, classic no |
 
 MERIT scores a trial with no response as incorrect. The classic go/no-go needs
 "no response" to be correct on the rare no-go trials, and the oddball tasks need
@@ -27,11 +27,20 @@ supports that.
 Until then, replace the withheld response with a rare manual one. Use the
 rare-left variant in `gonogo/` instead of the classic go/no-go: participants
 press Right with the right hand for the frequent `M` and Left with the left hand
-for the rare `X`. Every trial then has a correct button, and an inhibition
-failure shows up as a Right press on an `X` trial. This changes the task: the
-rare trials now need a different response rather than stopping a response, so
-results are not directly comparable to classic go/no-go. The oddballs can be
-run the same way, with one button for standards and the other for targets.
+for the rare `X`. The oddballs have the same two-button version: Right with the
+right hand for standards (and novels), Left with the left hand for the rare
+target. Every trial then has a correct button, and a failure shows up as a Right
+press on a rare trial.
+
+These are different tasks from the classic versions, but the component
+processes are related. After a handful of trials, the frequent Right press
+becomes the dominant (prepotent) response. On a rare trial, participants must
+first withhold that response, just as on a no-go trial, and then also make the
+non-dominant Left response. So the rare trials still measure response
+inhibition, with response selection and execution added on top. Results are
+not directly comparable to classic go/no-go or oddball data: error rates,
+reaction times and ERP components such as the no-go N2/P3 or the oddball P3 may
+differ, partly because the rare trials now include a motor response.
 
 ## Manifests
 
@@ -58,5 +67,7 @@ Notes on single folders:
   fixation cross and plays the tone.
 - `gonogo/`: `correct` holds the rare-left answer. `classic_gonogo` holds the
   classic answer.
+- `oddball_visual/`, `oddball_auditory/`: `correct` holds the two-button answer.
+  `classic_oddball` holds the press-only answer.
 - `pvt/`: `blank.png` and `feedback_too_soon.png` are not listed, because no
   role fits them.
