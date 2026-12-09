@@ -19,9 +19,19 @@ one is a valid MERIT stimulus name.
 | `oddball_visual/` | standard (blue circle), target (blue square, equal area), 4 novel shapes for a 3-stimulus version | press on target | no |
 | `oddball_auditory/` | 100 ms tones, 10 ms ramps, 44.1 kHz/16-bit mono: standard 1000 Hz, target 2000 Hz, white-noise novel | press on target | no |
 
-MERIT scores a trial with no response as incorrect. The oddball tasks and the
-classic go/no-go need "no response" to be the correct answer on most trials, so
-they cannot be scored until MERIT supports that.
+MERIT scores a trial with no response as incorrect. The classic go/no-go needs
+"no response" to be correct on the rare no-go trials, and the oddball tasks need
+it on the frequent standard trials, so these cannot be scored until MERIT
+supports that.
+
+Until then, replace the withheld response with a rare manual one. Use the
+rare-left variant in `gonogo/` instead of the classic go/no-go: participants
+press Right with the right hand for the frequent `M` and Left with the left hand
+for the rare `X`. Every trial then has a correct button, and an inhibition
+failure shows up as a Right press on an `X` trial. This changes the task: the
+rare trials now need a different response rather than stopping a response, so
+results are not directly comparable to classic go/no-go. The oddballs can be
+run the same way, with one button for standards and the other for targets.
 
 ## Manifests
 

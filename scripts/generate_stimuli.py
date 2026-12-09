@@ -73,7 +73,7 @@ def fixation(color=WHITE):
 
 
 # Where the files are served from once pushed. MERIT loads stimuli by URL.
-BASE_URL = "https://github.com/none2serious/MERIT_Stimuli/blob/main/"
+BASE_URL = "https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/"
 MANIFEST_COLUMNS = ["name", "url", "role", "correct", "condition", "audio",
                     "text"]
 # An instructions row needs text. The image carries the instructions.

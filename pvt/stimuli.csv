@@ -1,4 +1,4 @@
 name,url,role,correct,condition,audio,text
-go_dot,https://github.com/none2serious/MERIT_Stimuli/blob/main/pvt/go_dot.png,target,press,go,,
-fixation,https://github.com/none2serious/MERIT_Stimuli/blob/main/pvt/fixation.png,fixation,,,,
-pvt_instructions,https://github.com/none2serious/MERIT_Stimuli/blob/main/pvt/pvt_instructions.png,instructions,,,,Tap to begin.
+go_dot,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/pvt/go_dot.png,target,press,go,,
+fixation,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/pvt/fixation.png,fixation,,,,
+pvt_instructions,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/pvt/pvt_instructions.png,instructions,,,,Tap to begin.
