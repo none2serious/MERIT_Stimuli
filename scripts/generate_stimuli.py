@@ -668,7 +668,44 @@ def make_gonogo():
     return 2
 
 
+# -------------------------------------------------------------------- general
+# Shared fixation and feedback screens any task can point to.
+FEEDBACK_COLORS = {"green": INKS["green"], "red": INKS["red"],
+                   "yellow": INKS["yellow"]}
+
+
+def asterisk(color=WHITE):
+    # Six arms, same span and stroke as the fixation cross.
+    img, d = canvas()
+    cx, cy, arm, t = W // 2, H // 2, 36, 14
+    for deg in (90, 30, 150):
+        a = math.radians(deg)
+        dx, dy = arm * math.cos(a), arm * math.sin(a)
+        d.line([(cx - dx, cy - dy), (cx + dx, cy + dy)], fill=color, width=t)
+    return img
+
+
+def make_general():
+    out = ROOT / "general"
+    out.mkdir(exist_ok=True)
+    fixation().save(out / "fixation_cross.png")
+    asterisk().save(out / "fixation_asterisk.png")
+    centered_text("CORRECT", FEEDBACK_COLORS["green"], 64).save(
+        out / "feedback_correct.png")
+    centered_text("INCORRECT", FEEDBACK_COLORS["red"], 64).save(
+        out / "feedback_incorrect.png")
+    centered_text("TOO SLOW", FEEDBACK_COLORS["yellow"], 64).save(
+        out / "feedback_too_slow.png")
+    # Feedback screens have no manifest role yet, so only fixations are listed.
+    write_manifest(out, [
+        row("general", "fixation_cross.png", "fixation"),
+        row("general", "fixation_asterisk.png", "fixation"),
+    ])
+    return 2
+
+
 if __name__ == "__main__":
+    print("general:", make_general())
     print("flanker manifest:", make_flanker_manifest())
     print("stroop_2color:", make_stroop("stroop_2color", ["red", "blue"],
                                          {"red": "left", "blue": "right"}))
