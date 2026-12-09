@@ -15,7 +15,7 @@ one is a valid MERIT stimulus name.
 | `stroop_4color/` | RED/BLUE/GREEN/YELLOW + `XXXX`, desaturated inks | button matching ink color | yes |
 | `dpx/` | 6-dot patterns on a 4x4 grid: cues A, B1-B6 (blue); probes X, Y1-Y6 (white). `probe_y*_d{n}` differ from X by *n* moved dots (d1 = hardest AY lure). `trial_types.csv` gives the AX/AY/BX/BY pairings | Right = A then X, Left = any other pair | yes |
 | `pvt/` | green `go_dot`, `blank`, `fixation`, `feedback_too_soon` | press on dot | yes, without the "Too soon!" feedback |
-| `gonogo/` | frequent `M`, rare `X`; two instruction screens: rare-left variant (Right for M, Left for X) and classic go/no-go (withhold on X) | see below | rare-left yes, classic no |
+| `gonogo/` | frequent `M`, rare `W`; two instruction screens: rare-left variant (Right for M, Left for W) and classic go/no-go (withhold on W) | see below | rare-left yes, classic no |
 | `oddball_visual/` | standard (blue circle), target (blue square, equal area), 4 novel shapes for a 3-stimulus version; two instruction screens: two-button and classic | two-button: Right for standard/novel, Left for target; classic: press on target | two-button yes, classic no |
 | `oddball_auditory/` | 100 ms tones, 10 ms ramps, 44.1 kHz/16-bit mono: standard 1000 Hz, target 2000 Hz, white-noise novel; two instruction screens: two-button and classic | two-button: Right for standard/novel, Left for target; classic: press on target | two-button yes, classic no |
 
@@ -27,7 +27,7 @@ supports that.
 Until then, replace the withheld response with a rare manual one. Use the
 rare-left variant in `gonogo/` instead of the classic go/no-go: participants
 press Right with the right hand for the frequent `M` and Left with the left hand
-for the rare `X`. The oddballs have the same two-button version: Right with the
+for the rare `W`. The oddballs have the same two-button version: Right with the
 right hand for standards (and novels), Left with the left hand for the rare
 target. Every trial then has a correct button, and a failure shows up as a Right
 press on a rare trial.
@@ -52,7 +52,7 @@ server reads it with `read_stimulus_table`.
 | `name` | Stimulus name. It appears in MERIT's output data. |
 | `url` | Where MERIT loads the image from. Built from `BASE_URL` in the script. |
 | `role` | `target`, `cue`, `fixation` or `instructions`. |
-| `correct` | For targets, the button that is the right answer. `none` means the right answer is not to respond; the server reports such rows as problems. |
+| `correct` | For targets, the button that is the right answer, in capitals (`LEFT`, `RIGHT`, `PRESS`, or an ink color such as `RED`). `none` means the right answer is not to respond; the server reports such rows as problems. |
 | `condition` | Label for grouping trials, such as `congruent`. |
 | `audio` | URL of a sound that plays with the image. |
 | `text` | Text of an instructions screen. The image carries the instructions, so this is only "Tap to begin." |

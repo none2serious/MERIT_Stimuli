@@ -1,8 +1,8 @@
 name,url,role,correct,condition,audio,text,target_direction,flanker_direction
-left_congruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/left_congruent.png,target,left,congruent,,,left,left
-left_incongruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/left_incongruent.png,target,left,incongruent,,,left,right
-right_congruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/right_congruent.png,target,right,congruent,,,right,right
-right_incongruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/right_incongruent.png,target,right,incongruent,,,right,left
+left_congruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/left_congruent.png,target,LEFT,congruent,,,left,left
+left_incongruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/left_incongruent.png,target,LEFT,incongruent,,,left,right
+right_congruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/right_congruent.png,target,RIGHT,congruent,,,right,right
+right_incongruent,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/right_incongruent.png,target,RIGHT,incongruent,,,right,left
 simple_fix,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/simple_fix.png,fixation,,,,,,
 complex_fix,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/complex_fix.png,fixation,,,,,,
 flanker_instructions,https://raw.githubusercontent.com/none2serious/MERIT_Stimuli/main/flanker_stim/flanker_instructions.png,instructions,,,,Tap to begin.,,

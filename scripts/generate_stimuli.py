@@ -83,6 +83,11 @@ INSTRUCTIONS_TEXT = "Tap to begin."
 NO_RESPONSE = "none"
 
 
+def button(value):
+    """Button names are written in capitals; NO_RESPONSE is not a button."""
+    return value if value in ("", NO_RESPONSE) else value.upper()
+
+
 def url(folder, file):
     return f"{BASE_URL}{folder}/{file}"
 
@@ -91,10 +96,11 @@ def row(folder, file, role, correct="", condition="", audio="", name=None,
         **extra):
     """One manifest row. `audio` is a file name in the same folder."""
     return dict(name=name or Path(file).stem, url=url(folder, file), role=role,
-                correct=correct, condition=condition,
+                correct=button(correct), condition=condition,
                 audio=url(folder, audio) if audio else "",
                 text=INSTRUCTIONS_TEXT if role == "instructions" else "",
-                **extra)
+                **{k: button(v) if k.startswith("classic_") else v
+                   for k, v in extra.items()})
 
 
 def write_manifest(folder, rows):
@@ -141,7 +147,7 @@ CELL, DOT_R = 46, 13
 CUE_COLOR = (90, 160, 255)   # cues (A/B) in blue, probes (X/Y) in white
 PROBE_COLOR = WHITE
 SEED = 20261209
-DPX_TARGET, DPX_NONTARGET = "right", "left"   # buttons, as the instructions say
+DPX_TARGET, DPX_NONTARGET = "RIGHT", "LEFT"   # buttons, as the instructions say
 
 
 def dots_moved(a, b):
@@ -235,13 +241,16 @@ def make_dpx():
         ["In this task, you will see two dot patterns, one after the other. "
          "The first pattern is blue and the second is white. Wait for the "
          "white pattern before you respond.",
-         "Press the Right button only when the blue pattern shown below is "
-         "followed by the white pattern shown below.",
+         "Press the Right button only when the blue pattern shown on the "
+         "right below is followed by the white pattern next to it.",
          "Press the Left button for every other pair. Some patterns will "
          "look similar to the ones below, so look carefully. Respond as "
          "quickly and accurately as you can."],
-        examples=[(draw_pattern(A, CUE_COLOR), "First this"),
-                  (draw_pattern(X, PROBE_COLOR), "then this: Right")],
+        examples=[(centered_text("Any other pair", WHITE, 56), "Left",
+                   "left"),
+                  (draw_pattern(A, CUE_COLOR), "First this", "right"),
+                  (draw_pattern(X, PROBE_COLOR), "then this: Right",
+                   "right")],
     ).save(out / "dpx_instructions.png")
 
     # Trial-type lookup for the builder: which response each pairing needs.
@@ -284,13 +293,23 @@ def wrap(d, text, f, width):
 
 
 def instructions(title, paragraphs, examples=(), body_size=40):
-    """examples: list of (500x300 stimulus image, caption)."""
+    """examples: list of (500x300 stimulus image, caption[, side]).
+
+    side is "left", "right" or "center". When any example has a side, the
+    left-button examples sit against the left edge and the right-button ones
+    against the right edge, so the layout matches the response buttons.
+    Without sides, examples are centred in the order given.
+    """
+    examples = [e if len(e) == 3 else (e[0], e[1], None) for e in examples]
+    sided = any(side for _, _, side in examples)
     img = Image.new("RGB", (IW, IW), WHITE)
     d = ImageDraw.Draw(img)
     margin = 40
     d.text((IW / 2, 30), title, fill=BG, font=text_font(84, True), anchor="mt")
     n = len(examples)
-    tw = min(300, (IW - 2 * margin - (n - 1) * 20) // n) if n else 0
+    gap = 20
+    split = 60 if sided else 0   # extra space between left and right groups
+    tw = min(300, (IW - 2 * margin - (n - 1) * gap - split) // n) if n else 0
     th = int(tw * H / W)
     reserve = th + 70 if n else 0
     # Shrink body text until paragraphs + example strip fit on the page.
@@ -309,13 +328,25 @@ def instructions(title, paragraphs, examples=(), body_size=40):
             y += lh
         y += lh // 2
     if examples:
-        x = (IW - (n * tw + (n - 1) * 20)) / 2
         y = max(y, IW - th - 80)
         cf = text_font(30, True)
-        for stim, cap in examples:
+        width = lambda k: k * tw + max(k - 1, 0) * gap
+        if sided:
+            groups = {side: [e for e in examples if e[2] == side]
+                      for side in ("left", "center", "right")}
+            starts = {"left": margin,
+                      "center": (IW - width(len(groups["center"]))) / 2,
+                      "right": IW - margin - width(len(groups["right"]))}
+            placed = [(starts[side] + i * (tw + gap), stim, cap)
+                      for side, grp in groups.items()
+                      for i, (stim, cap, _) in enumerate(grp)]
+        else:
+            x0 = (IW - width(n)) / 2
+            placed = [(x0 + i * (tw + gap), stim, cap)
+                      for i, (stim, cap, _) in enumerate(examples)]
+        for x, stim, cap in placed:
             img.paste(stim.resize((tw, th), Image.LANCZOS), (int(x), y))
             d.text((x + tw / 2, y + th + 12), cap, fill=BG, font=cf, anchor="mt")
-            x += tw + 20
     return img
 
 
@@ -353,8 +384,10 @@ def stroop_instructions():
          "see the word BLUE printed in red ink, the correct button is Left, "
          "because the ink is red. Respond as quickly and accurately as you "
          "can."],
-        examples=[(ex("RED", "red"), "Left"), (ex("BLUE", "red"), "Left"),
-                  (ex("RED", "blue"), "Right")],
+        examples=[(ex("RED", "red"), "Left", "left"),
+                  (ex("BLUE", "red"), "Left", "left"),
+                  (ex("RED", "blue"), "Right", "right"),
+                  (ex("BLUE", "blue"), "Right", "right")],
     ).save(ROOT / "stroop_2color" / "stroop_2color_instructions.png")
 
     instructions(
@@ -498,9 +531,9 @@ def make_visual_oddball():
          "the blue square, press the Left button with your left hand "
          "instead. Try to be fast, but make sure you use the correct hand. "
          "Keep your eyes on the center of the screen."],
-        examples=[(shape("circle", ODD_BLUE), "Right hand"),
-                  (shape("square", ODD_BLUE), "Left hand"),
-                  (shape("star", (230, 210, 70)), "Right hand")],
+        examples=[(shape("square", ODD_BLUE), "Left hand", "left"),
+                  (shape("circle", ODD_BLUE), "Right hand", "right"),
+                  (shape("star", (230, 210, 70)), "Right hand", "right")],
     ).save(out / "oddball_visual_two_button_instructions.png")
     return len(rows)
 
@@ -585,7 +618,10 @@ def make_auditory_oddball():
          "the high beep, press the Left button with your left hand instead. "
          "Try to be fast, but make sure you use the correct hand. Keep your "
          "eyes on the cross in the center of the screen the whole time."],
-        examples=[(fixation(), "Look here")],
+        examples=[(centered_text("High beep", WHITE, 64), "Left hand", "left"),
+                  (fixation(), "Look here", "center"),
+                  (centered_text("Low beep", WHITE, 64), "Right hand",
+                   "right")],
     ).save(out / "oddball_auditory_two_button_instructions.png")
     return len(rows)
 
@@ -595,7 +631,7 @@ def make_gonogo():
     out = ROOT / "gonogo"
     out.mkdir(exist_ok=True)
     centered_text("M", WHITE, 140).save(out / "frequent.png")
-    centered_text("X", WHITE, 140).save(out / "rare.png")
+    centered_text("W", WHITE, 140).save(out / "rare.png")
     fixation().save(out / "fixation.png")
     # `correct` is the rare-left variant, which MERIT can score. The classic
     # go/no-go answer is in `classic_gonogo`, for when MERIT can score it.
@@ -608,16 +644,15 @@ def make_gonogo():
         row("gonogo", "rare_left_instructions.png", "instructions"),
         row("gonogo", "gonogo_instructions.png", "instructions"),
     ])
-    ex = [(centered_text("M", WHITE, 140), None),
-          (centered_text("X", WHITE, 140), None)]
+    m, w = centered_text("M", WHITE, 140), centered_text("W", WHITE, 140)
     instructions(
         "Go / No-Go Task",
         ["In this task, you will see letters appear one at a time in the "
          "center of the screen. Most of the time the letter will be M.",
          "Press the button as quickly as you can every time you see M.",
-         "Sometimes you will see the letter X instead. When you see X, do "
-         "NOT press anything. Try to be fast, but don't press for X."],
-        examples=[(ex[0][0], "Press!"), (ex[1][0], "Don't press")],
+         "Sometimes you will see the letter W instead. When you see W, do "
+         "NOT press anything. Try to be fast, but don't press for W."],
+        examples=[(m, "Press!"), (w, "Don't press")],
     ).save(out / "gonogo_instructions.png")
     instructions(
         "Left / Right Letter Task",
@@ -625,10 +660,10 @@ def make_gonogo():
          "center of the screen. Most of the time the letter will be M.",
          "Press the Right button with your right hand as quickly as you can "
          "every time you see M.",
-         "Sometimes you will see the letter X instead. When you see X, press "
+         "Sometimes you will see the letter W instead. When you see W, press "
          "the Left button with your left hand instead. Try to be fast, but "
          "make sure you use the correct hand."],
-        examples=[(ex[0][0], "Right hand"), (ex[1][0], "Left hand")],
+        examples=[(w, "Left hand", "left"), (m, "Right hand", "right")],
     ).save(out / "rare_left_instructions.png")
     return 2
 

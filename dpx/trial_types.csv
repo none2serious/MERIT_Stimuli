@@ -1,5 +1,5 @@
 trial_type,cue_condition,probe_condition,correct,response_type,typical_proportion
-AX,a_cue,ax_probe,right,target,0.6875
-AY,a_cue,y_probe,left,nontarget,0.125
-BX,b_cue,bx_probe,left,nontarget,0.125
-BY,b_cue,y_probe,left,nontarget,0.0625
+AX,a_cue,ax_probe,RIGHT,target,0.6875
+AY,a_cue,y_probe,LEFT,nontarget,0.125
+BX,b_cue,bx_probe,LEFT,nontarget,0.125
+BY,b_cue,y_probe,LEFT,nontarget,0.0625
