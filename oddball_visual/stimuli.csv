@@ -1,0 +1,9 @@
+name,url,role,correct,condition,audio,text,p_2stim,p_3stim
+standard,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/standard.png,target,none,standard,,,0.8,0.8
+target,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/target.png,target,press,target,,,0.2,0.1
+novel1_triangle,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/novel1_triangle.png,target,none,novel,,,0,0.025
+novel2_star,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/novel2_star.png,target,none,novel,,,0,0.025
+novel3_diamond,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/novel3_diamond.png,target,none,novel,,,0,0.025
+novel4_star4,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/novel4_star4.png,target,none,novel,,,0,0.025
+fixation,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/fixation.png,fixation,,,,,,
+oddball_visual_instructions,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_visual/oddball_visual_instructions.png,instructions,,,,Tap to begin.,,

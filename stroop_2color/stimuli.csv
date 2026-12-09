@@ -1,0 +1,9 @@
+name,url,role,correct,condition,audio,text,word,ink
+congruent_word_red_ink_red,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/congruent_word_red_ink_red.png,target,left,congruent,,,RED,red
+incongruent_word_red_ink_blue,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/incongruent_word_red_ink_blue.png,target,right,incongruent,,,RED,blue
+incongruent_word_blue_ink_red,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/incongruent_word_blue_ink_red.png,target,left,incongruent,,,BLUE,red
+congruent_word_blue_ink_blue,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/congruent_word_blue_ink_blue.png,target,right,congruent,,,BLUE,blue
+neutral_word_neutral_ink_red,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/neutral_word_neutral_ink_red.png,target,left,neutral,,,XXXX,red
+neutral_word_neutral_ink_blue,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/neutral_word_neutral_ink_blue.png,target,right,neutral,,,XXXX,blue
+fixation,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/fixation.png,fixation,,,,,,
+stroop_2color_instructions,https://github.com/none2serious/MERIT_Stimuli/blob/main/stroop_2color/stroop_2color_instructions.png,instructions,,,,Tap to begin.,,

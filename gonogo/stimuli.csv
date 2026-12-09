@@ -1,0 +1,6 @@
+name,url,role,correct,condition,audio,text,proportion,classic_gonogo
+frequent,https://github.com/none2serious/MERIT_Stimuli/blob/main/gonogo/frequent.png,target,right,frequent,,,0.8,press
+rare,https://github.com/none2serious/MERIT_Stimuli/blob/main/gonogo/rare.png,target,left,rare,,,0.2,none
+fixation,https://github.com/none2serious/MERIT_Stimuli/blob/main/gonogo/fixation.png,fixation,,,,,,
+rare_left_instructions,https://github.com/none2serious/MERIT_Stimuli/blob/main/gonogo/rare_left_instructions.png,instructions,,,,Tap to begin.,,
+gonogo_instructions,https://github.com/none2serious/MERIT_Stimuli/blob/main/gonogo/gonogo_instructions.png,instructions,,,,Tap to begin.,,
