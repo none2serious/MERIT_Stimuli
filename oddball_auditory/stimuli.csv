@@ -1,0 +1,6 @@
+name,url,role,correct,condition,audio,text,p_2stim,p_3stim
+standard_1000hz,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/fixation.png,target,none,standard,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/standard_1000hz.wav,,0.8,0.8
+target_2000hz,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/fixation.png,target,press,target,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/target_2000hz.wav,,0.2,0.1
+novel_noise,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/fixation.png,target,none,novel,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/novel_noise.wav,,0,0.1
+fixation,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/fixation.png,fixation,,,,,,
+oddball_auditory_instructions,https://github.com/none2serious/MERIT_Stimuli/blob/main/oddball_auditory/oddball_auditory_instructions.png,instructions,,,,Tap to begin.,,
