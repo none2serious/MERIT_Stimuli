@@ -90,13 +90,32 @@ against the left edge and examples for the Right button against the right
 edge. Keep this for new screens: pass a side (`"left"`, `"right"` or
 `"center"`) with each example in `instructions()`.
 
+## arc-symbols
+
+A matching task. Each image shows three cards in the top row (slots A, B and
+C) and two cards in the bottom row. One bottom card is the same as one top
+card. The answer is the side of that bottom card: Left or Right.
+
+- Six stimulus types, one subfolder each: `slotA_left`, `slotA_right`,
+  `slotB_left`, `slotB_right`, `slotC_left` and `slotC_right`. The folder name
+  gives the top slot that holds the match and the correct side.
+- 56 images in each folder, 336 in all (984x984, white background). The
+  images are hand-made. The script writes only the manifest, `fixation.png`
+  and `arc_symbols_instructions.png`.
+- One manifest, `arc-symbols/stimuli.csv`, covers all six subfolders. Its
+  `condition` column is the stimulus type.
+- The `compatibility` column is an ad-hoc grouping from pilot data. It is not
+  the original authors' analysis. Left with slot A and Right with slot C are
+  `compatible`. Left with slot C and Right with slot A are `incompatible`.
+  Either side with slot B is `neutral`.
+- The task is meant for burst sampling: a few trials in each session, several
+  sessions a day, over a week or more. A session uses a small sample of the
+  images, not the whole set.
+
 ## Other folders
 
 These are hand-made and have no manifest:
 
-- `arc-symbols/`: arc-symbols task stimuli, 56 images in each of
-  `slotA_left`, `slotA_right`, `slotB_left`, `slotB_right`, `slotC_left` and
-  `slotC_right` (984x984, white background).
 - `cut_spiral_trace_cropped.jpg`: a cropped spiral trace image (1100x1100),
   added for testing.
 

@@ -704,6 +704,68 @@ def make_general():
     return 2
 
 
+# ------------------------------------------------------------- arc-symbols
+# The images are hand-made and are not regenerated here. This writes their
+# manifest, a fixation image and an instruction screen.
+ARC_SIZE = 984
+# An ad-hoc grouping from pilot data, not the original authors' analysis: the
+# matching top card is on the same side as the answer, the opposite side, or
+# in the middle.
+ARC_COMPATIBILITY = {("A", "left"): "compatible", ("C", "right"): "compatible",
+                     ("A", "right"): "incompatible",
+                     ("C", "left"): "incompatible",
+                     ("B", "left"): "neutral", ("B", "right"): "neutral"}
+
+
+def arc_example(path):
+    """A square arc-symbols image on a white 500x300 card, for instructions."""
+    img = Image.new("RGB", (W, H), WHITE)
+    img.paste(Image.open(path).convert("RGB").resize((H, H), Image.LANCZOS),
+              ((W - H) // 2, 0))
+    return img
+
+
+def make_arc_symbols():
+    out = ROOT / "arc-symbols"
+    rows = []
+    for slot in "ABC":
+        for side in ("left", "right"):
+            kind = f"slot{slot}_{side}"
+            for f in sorted((out / kind).glob(f"{kind}_*.png")):
+                # Lower-case names, so the task builder keeps them as they are.
+                rows.append(row(f"arc-symbols/{kind}", f.name, "target",
+                                name=f.stem.lower(),
+                                correct=side, condition=kind,
+                                match_slot=slot, match_side=side,
+                                compatibility=ARC_COMPATIBILITY[slot, side],
+                                item=f.stem.rsplit("_", 1)[1]))
+    fix = Image.new("RGB", (ARC_SIZE, ARC_SIZE), WHITE)
+    d = ImageDraw.Draw(fix)
+    c, arm, t = ARC_SIZE // 2, 72, 14
+    d.rectangle([c - arm, c - t, c + arm, c + t], fill=BG)
+    d.rectangle([c - t, c - arm, c + t, c + arm], fill=BG)
+    fix.save(out / "fixation.png")
+    rows.append(row("arc-symbols", "fixation.png", "fixation"))
+    instructions(
+        "Matching Task",
+        ["In this task, you will see three cards in the top row and two "
+         "cards in the bottom row. Each card shows two symbols.",
+         "One of the two bottom cards is the same as one of the top cards. "
+         "Find the bottom card that has a match.",
+         "Press the Left button if the matching card is on the left. Press "
+         "the Right button if the matching card is on the right. Respond as "
+         "quickly and accurately as you can."],
+        examples=[(arc_example(out / "slotA_left" / "slotA_left_12.png"),
+                   "Left", "left"),
+                  (arc_example(out / "slotC_right" / "slotC_right_12.png"),
+                   "Right", "right")],
+    ).save(out / "arc_symbols_instructions.png")
+    rows.append(row("arc-symbols", "arc_symbols_instructions.png",
+                    "instructions"))
+    write_manifest(out, rows)
+    return len(rows)
+
+
 if __name__ == "__main__":
     print("general:", make_general())
     print("flanker manifest:", make_flanker_manifest())
@@ -717,3 +779,4 @@ if __name__ == "__main__":
     print("oddball_visual:", make_visual_oddball())
     print("oddball_auditory:", make_auditory_oddball())
     print("gonogo:", make_gonogo())
+    print("arc-symbols:", make_arc_symbols())
